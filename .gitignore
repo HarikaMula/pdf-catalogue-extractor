@@ -223,3 +223,4 @@ __marimo__/
 .streamlit/secrets.toml
 # Sample catalogues (copyrighted, downloaded locally)
 samples/*.pdf
+output/
