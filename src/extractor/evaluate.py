@@ -45,17 +45,39 @@ def print_report(correct, total, results, extra):
     print(f"\nField accuracy: {correct}/{total} = {correct / total:.0%}")
 
 
-if __name__ == "__main__":
+def run_all(parser_name):
+    """Score one parser on every ground-truth file and return (correct, total)."""
     from .pdf_reader import page_to_image, ocr_image
     from . import rule_parser, layout_parser
 
-    pdf, page = "samples/catalogue_3.pdf", 10
-    truth = json.loads(Path("ground_truth/catalogue_3_p10.json").read_text())
-    image = page_to_image(pdf, page)
-    text = ocr_image(image)
+    all_correct = all_total = 0
+    for truth_file in sorted(Path("ground_truth").glob("*.json")):
+        # "catalogue_3_p10.json" -> pdf "samples/catalogue_3.pdf", page 10
+        catalogue, page_part = truth_file.stem.rsplit("_p", 1)
+        pdf, page = f"samples/{catalogue}.pdf", int(page_part)
+        truth = json.loads(truth_file.read_text())
 
-    print("=== Rule-based parser ===")
-    print_report(*evaluate(rule_parser.parse_page(text, page), truth))
+        image = page_to_image(pdf, page)
+        text = ocr_image(image)
+        if parser_name == "rule":
+            predicted = rule_parser.parse_page(text, page)
+        else:
+            predicted = layout_parser.parse_page(pdf, page, image, text)
 
-    print("\n=== Layout-aware parser ===")
-    print_report(*evaluate(layout_parser.parse_page(pdf, page, image, text), truth))
+        print(f"--- {truth_file.name} ---")
+        correct, total, results, extra = evaluate(predicted, truth)
+        print_report(correct, total, results, extra)
+        all_correct += correct
+        all_total += total
+    return all_correct, all_total
+
+
+if __name__ == "__main__":
+    summary = {}
+    for name in ["rule", "layout"]:
+        print(f"\n========== {name} parser ==========")
+        summary[name] = run_all(name)
+
+    print("\n========== SUMMARY ==========")
+    for name, (correct, total) in summary.items():
+        print(f"{name:<8} {correct}/{total} = {correct / total:.0%}")

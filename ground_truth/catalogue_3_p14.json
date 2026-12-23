@@ -1,0 +1,51 @@
+[
+  {
+    "name": "CARRARA SNOW ENDLESS",
+    "size_mm": "800x1600",
+    "finishes": ["MICRO GRIT", "POLISH"],
+    "pdf_page": 14,
+    "printed_page": 25
+  },
+  {
+    "name": "CARRARA SNOW ENDLESS",
+    "size_mm": "600x1200",
+    "finishes": ["PREMIUM POLISH", "PREMIUM MATT"],
+    "pdf_page": 14,
+    "printed_page": 25
+  },
+  {
+    "name": "CARRARA SNOW",
+    "size_mm": "600x600",
+    "finishes": ["POLISH", "PREMIUM MATT"],
+    "pdf_page": 14,
+    "printed_page": 25
+  },
+  {
+    "name": "GIBA SATUARIO",
+    "size_mm": "800x1600",
+    "finishes": ["MICRO GRIT", "POLISH"],
+    "pdf_page": 14,
+    "printed_page": 26
+  },
+  {
+    "name": "GIBA SATUARIO",
+    "size_mm": "600x1200",
+    "finishes": ["POLISH", "CARVING"],
+    "pdf_page": 14,
+    "printed_page": 26
+  },
+  {
+    "name": "GIBA SATUARIO",
+    "size_mm": "600x1200",
+    "finishes": ["FLUTED DECOR"],
+    "pdf_page": 14,
+    "printed_page": 26
+  },
+  {
+    "name": "GIBA SATUARIO",
+    "size_mm": "600x600",
+    "finishes": ["POLISH"],
+    "pdf_page": 14,
+    "printed_page": 26
+  }
+]

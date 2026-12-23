@@ -1,0 +1,44 @@
+[
+  {
+    "name": "BOTTICINO VIVO ENDLESS",
+    "size_mm": "800x1600",
+    "finishes": ["VELVET TOUCH", "POLISH"],
+    "pdf_page": 13,
+    "printed_page": 23
+  },
+  {
+    "name": "BOTTICINO VIVO",
+    "size_mm": "600x1200",
+    "finishes": ["POLISH"],
+    "pdf_page": 13,
+    "printed_page": 23
+  },
+  {
+    "name": "BOTTICINO VIVO",
+    "size_mm": "600x600",
+    "finishes": ["POLISH"],
+    "pdf_page": 13,
+    "printed_page": 23
+  },
+  {
+    "name": "JASPER BEIGE ENDLESS",
+    "size_mm": "800x1600",
+    "finishes": ["VELVET TOUCH", "POLISH"],
+    "pdf_page": 13,
+    "printed_page": 24
+  },
+  {
+    "name": "JASPER BEIGE",
+    "size_mm": "600x1200",
+    "finishes": ["POLISH"],
+    "pdf_page": 13,
+    "printed_page": 24
+  },
+  {
+    "name": "JASPER BEIGE",
+    "size_mm": "600x600",
+    "finishes": ["POLISH"],
+    "pdf_page": 13,
+    "printed_page": 24
+  }
+]
