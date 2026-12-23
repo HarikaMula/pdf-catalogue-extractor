@@ -47,11 +47,15 @@ def print_report(correct, total, results, extra):
 
 if __name__ == "__main__":
     from .pdf_reader import page_to_image, ocr_image
-    from .rule_parser import parse_page
+    from . import rule_parser, layout_parser
 
-    page = 10
+    pdf, page = "samples/catalogue_3.pdf", 10
     truth = json.loads(Path("ground_truth/catalogue_3_p10.json").read_text())
-    text = ocr_image(page_to_image("samples/catalogue_3.pdf", page))
-    predicted = parse_page(text, page)
+    image = page_to_image(pdf, page)
+    text = ocr_image(image)
 
-    print_report(*evaluate(predicted, truth))
+    print("=== Rule-based parser ===")
+    print_report(*evaluate(rule_parser.parse_page(text, page), truth))
+
+    print("\n=== Layout-aware parser ===")
+    print_report(*evaluate(layout_parser.parse_page(pdf, page, image, text), truth))

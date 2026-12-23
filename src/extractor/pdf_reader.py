@@ -25,6 +25,12 @@ def ocr_image(image_path):
     """Read all the text in an image with Tesseract OCR and return it as a string."""
     image = Image.open(image_path)
     return pytesseract.image_to_string(image)
+def list_images(pdf_path, page_number):
+    """Return the bounding box (x0, y0, x1, y1) of every picture on a page, in PDF points."""
+    with pymupdf.open(pdf_path) as doc:
+        page = doc[page_number - 1]
+        boxes = [tuple(round(v) for v in info["bbox"]) for info in page.get_image_info()]
+    return boxes
 if __name__ == "__main__":
     saved = page_to_image("samples/catalogue_3.pdf", 10)
     print("Saved:", saved)
@@ -32,3 +38,4 @@ if __name__ == "__main__":
     text = ocr_image(saved)
     print("----- OCR text -----")
     print(text)
+    
