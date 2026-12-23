@@ -1,0 +1,30 @@
+[
+  {
+    "name": "HIMALAYA GREY",
+    "size_mm": "800x1600",
+    "finishes": ["POLISH", "MICRO GRIT"],
+    "pdf_page": 10,
+    "printed_page": 17
+  },
+  {
+    "name": "HIMALAYA GREY ENDLESS",
+    "size_mm": "600x1200",
+    "finishes": ["POLISH", "PREMIUM MATT"],
+    "pdf_page": 10,
+    "printed_page": 17
+  },
+  {
+    "name": "HIMALAYA TAUPE",
+    "size_mm": "800x1600",
+    "finishes": ["POLISH", "MICRO GRIT"],
+    "pdf_page": 10,
+    "printed_page": 18
+  },
+  {
+    "name": "HIMALAYA TAUPE",
+    "size_mm": "600x1200",
+    "finishes": ["POLISH", "PREMIUM MATT"],
+    "pdf_page": 10,
+    "printed_page": 18
+  }
+]
